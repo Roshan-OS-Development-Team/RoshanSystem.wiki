@@ -1,21 +1,33 @@
-This will go over on how to create an app and give it a button on the taskbar.    
-This is only for the newer Python version of Roshan OS.    
+# Creating your first app
+This goes over how to make the app window and adding it to the taskbar
 
-## Creating the App
-To start off you want to create a new file   
-import customtkinter as ctk into it and then create a new class    
-`class MyNewApp(ctk.CTkToplevel):`    
-`    def __init__(self, master):`    
-`        super().__init__(master)`    
-the super().___init__() does the same thing as root = ctk.CTkToplevel    
-add `self.title("App Title")` to def __init__, This decides the app title  
-add `self.geometry("widthxheight")` replace width with the window width and height with the window height  
-and there you got it, you have a basic customtkinter window  
+## Creating the Window
+To create your first app in Roshan OS your first line of code should be     
+`from gui.window import WindowPackManger, WindowGridManager`
+
+after this you should create a class and inherit from the window manager you chose to use  
+`class MyFirstApp(WindowPackManger):`  
+`    def __init__(self, master):`  
+`         super().__init__(master, title="My First App") ` // Keep in mind sizing is optional  
+
 ## Adding it to the taskbar
-Go into taskbar.py and create a button, and a variable that equals None  
-then create a function, name it anything you want, after that create and if and else statement  
-`if self.app_window is None or not self.app_window.exists():`  
-`            self.calculator_window = Calculator(self)`  
-`        else:`  
-`            self.app_window.focus()`  
-After that assign the button this function and it will open the window
+Import your app at the top of main.py
+`from MyFirstApp import MyFirstApp`    
+    
+create an instance of the class by doing
+`self.myfirstapp = MyFirstApp(self)`    
+now it is time to create a button for it by doing
+`self.myfirstappbtn = ctk.CTkButton(`    
+`            self.taskbar,`  
+`            border_width=0,`  
+`            width=70,`  
+`            height=70,`  
+`            hover_color="#343435",`  
+`            text="Image Viewer",`  
+`            bg_color="transparent",`  
+`            fg_color="transparent",`  
+`            command=lambda: self.open_app(self.myfirstapp),`  
+`        )`  
+`        self.myfirstappbtn.pack(side="left")`  
+
+
