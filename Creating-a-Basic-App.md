@@ -3,10 +3,10 @@
 This guide explains how to initialize a standard application window and integrate it into the system taskbar.
 
 ## 1. Creating the Window
-To begin, import the layout managers from the Roshan OS core. Define your application by creating a class that inherits from either `WindowPackManager` or `WindowGridManager`.
+To begin, import the layout managers from the Roshan OS core. Define your application by creating a class that inherits from `WindowPackManager`.
 
 ```python
-from gui.window import WindowPackManager, WindowGridManager
+from gui.window import WindowPackManager
 
 class MyFirstApp(WindowPackManager):
     def __init__(self, master):
