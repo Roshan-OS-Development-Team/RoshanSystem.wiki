@@ -12,6 +12,7 @@ class MyFirstApp(WindowPackManager):
     def __init__(self, master):
         # Initialize the window and set the title
         # Sizing parameters can be added here optionally
+        # You can optionally add a window icon
         super().__init__(master, title="My First App")
 ```
 
